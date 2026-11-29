@@ -1,6 +1,7 @@
 package torresValentin;
 
 import java.time.LocalDate;
+import java.time.Period;
 
 public class Reserva {
 
@@ -29,9 +30,16 @@ public class Reserva {
 	
 	
 
-	private int diasParaDevolucion() {
-		int diasParaDevolucion = 0;
-		return diasParaDevolucion;
+	public int diasParaDevolucion() {
+		
+		if(LocalDate.now().isBefore(fechaDevolucionPrevista)) {
+			Period diasParaDevolucion = Period.between(LocalDate.now(), fechaDevolucionPrevista);
+			return diasParaDevolucion.getDays();
+		}
+		else {
+			Period diasParaDevolucion = Period.between(fechaDevolucionPrevista, LocalDate.now());
+			return -diasParaDevolucion.getDays();
+		}
 	}
 	
 	public float calcularImporteFinal() {
@@ -152,7 +160,7 @@ public class Reserva {
 	
 	@Override
 	public String toString() {
-		return "El cliente es: " + this.getCliente() + ". Su código de reserva es: " + this.getCodigo() + ". Rentó el vehiculo por " + this.getDiasAlquiler() + " días a un precio diario de " + this.getTarifaDiaria() + " euros el día " + this.getFechaInicio() + " lo tiene que devolver el día " + this.getFechaDevolucionPrevista() + " y pagar una tarifa de " + this.calcularImporteFinal() + "€.";
+		return "El cliente es: " + this.getCliente() + ". Su código de reserva es: " + this.getCodigo() + ". Rentó el vehiculo por " + this.getDiasAlquiler() + " días a un precio diario de " + this.getTarifaDiaria() + " euros el día " + this.getFechaInicio() + " lo tiene que devolver el día " + this.getFechaDevolucionPrevista() + " y pagar una tarifa de " + this.calcularImporteFinal() + "€." + " Quedan " + this.diasParaDevolucion() + " días para que el cliente devuelva el vehiculo.";
 	}
 	
 	

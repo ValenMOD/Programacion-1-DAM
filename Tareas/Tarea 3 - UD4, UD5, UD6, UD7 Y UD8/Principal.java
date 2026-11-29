@@ -57,9 +57,14 @@ public class Principal {
 		System.out.println(prueba.calcularImporteFinal());
 		System.out.println(prueba.getFechaDevolucionPrevista());
 		
-		Reserva prueba2 = new Reserva("ZYX", "Torres", 80, 4, LocalDate.of(2026, 12, 2));
+		Reserva prueba2 = new Reserva("ZYX", "Torres", 80, 4, LocalDate.of(2026, 11, 11));
 		System.out.println(prueba);
 		System.out.println(prueba2);
+		
+		System.out.println(prueba.diasParaDevolucion());
+		
+		ReservaTurismo rt1 = new ReservaTurismo("COD0", "Juan", 60, 17, LocalDate.of(2026, 11, 25));
+		System.out.println(rt1);
 		
 	}
 }

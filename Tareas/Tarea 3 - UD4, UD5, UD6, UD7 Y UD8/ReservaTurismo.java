@@ -6,7 +6,6 @@ public class ReservaTurismo extends Reserva {
 	
 	ReservaTurismo(String codigo, String cliente, float tarifaDiaria, int diasAlquiler, LocalDate fechaInicio) {
 		super(codigo, cliente, tarifaDiaria, diasAlquiler, fechaInicio);
-//		calcularImporteFinal();
 		
 	}
 

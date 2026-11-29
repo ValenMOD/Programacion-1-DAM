@@ -63,8 +63,10 @@ public class Principal {
 		
 		System.out.println(prueba.diasParaDevolucion());
 		
-		ReservaTurismo rt1 = new ReservaTurismo("COD0", "Juan", 60, 17, LocalDate.of(2026, 11, 25));
+		Reserva rt1 = new ReservaTurismo("COD0", "Juan", 60, 17, LocalDate.of(2026, 11, 25));
 		System.out.println(rt1);
 		
+		Reserva re1 = new ReservaElectrico("ELEX", "Noa", 50, 3, LocalDate.of(2026, 11, 28), true);
+		System.out.println(re1);
 	}
 }

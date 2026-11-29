@@ -4,16 +4,19 @@ import java.time.LocalDate;
 
 public class ReservaElectrico extends Reserva {
 
+	private boolean incluyyeCableCarga;
 	
+	private final float descuentoEco = 0.10f;
+
 	
-	ReservaElectrico(String codigo, String cliente, float tarifaDiaria, int diasAlquiler, LocalDate fechaInicio) {
+	ReservaElectrico(String codigo, String cliente, float tarifaDiaria, int diasAlquiler, LocalDate fechaInicio, boolean incluyeCableCarga) {
 		super(codigo, cliente, tarifaDiaria, diasAlquiler, fechaInicio);
+		isIncluyyeCableCarga(incluyeCableCarga);
 	
 	}
 
 
 
-	private final float descuentoEco = 0.10f;
 
 	public float getDescuentoEco() {
 		return descuentoEco;
@@ -21,7 +24,7 @@ public class ReservaElectrico extends Reserva {
 	
 	
 	
-	private boolean incluyyeCableCarga;
+	
 
 	public void setTRUEIncluyyeCableCarga() {
 		incluyyeCableCarga = true;
@@ -31,13 +34,27 @@ public class ReservaElectrico extends Reserva {
 		incluyyeCableCarga = false;
 	}
 
-	public boolean isIncluyyeCableCarga() {
-		return incluyyeCableCarga;
+	public boolean isIncluyyeCableCarga(boolean incluyeCableCarga) {
+		this.incluyyeCableCarga = incluyeCableCarga;
+		return this.incluyyeCableCarga;
 	}
 
 	
 	
+	@Override
+	public float calcularImporteFinal() {
+		
+		float tarifa = this.getTarifaDiaria() * this.getDiasAlquiler();
+		float descuentoTarifa = tarifa * this.getDescuentoEco();
+		float tarifaConDescuento = tarifa - descuentoTarifa;
+		float ivaTarifa = tarifaConDescuento * getIva();
+		float tarifaTotal = tarifaConDescuento + ivaTarifa;
+		return tarifaTotal;
+		
+	}
 	
-	
-	
+	@Override
+	public String toString() {
+		return "El cliente es: " + this.getCliente() + ". Su código de reserva es: " + this.getCodigo() + ". Rentó el TURISMO ELÉCTRICO por " + this.getDiasAlquiler() + " días a un precio diario de " + this.getTarifaDiaria() + " euros el día " + this.getFechaInicio() + " lo tiene que devolver el día " + this.getFechaDevolucionPrevista() + " y pagar una tarifa de " + this.calcularImporteFinal() + "€." + " Quedan " + this.diasParaDevolucion() + " días para que el cliente devuelva el TURISMO ELÉCTRICO." + " Incluye cable de carga? " + this.isIncluyyeCableCarga(incluyyeCableCarga);
+	}
 }

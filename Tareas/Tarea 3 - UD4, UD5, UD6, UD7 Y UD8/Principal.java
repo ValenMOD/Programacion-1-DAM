@@ -68,5 +68,11 @@ public class Principal {
 		
 		Reserva re1 = new ReservaElectrico("ELEX", "Noa", 50, 3, LocalDate.of(2026, 11, 28), true);
 		System.out.println(re1);
+		
+		Reserva rf1 = new ReservaFurgoneta("QWERTY", "Pablo", 75.5f, 9, LocalDate.of(2026, 12, 2), 8000);
+		System.out.println(rf1);
+		
+		Reserva rl1 = new ReservaLujo("VIP", "Miguel", 120, 1, LocalDate.now(), "Javier");
+		System.out.println(rl1);
 	}
 }

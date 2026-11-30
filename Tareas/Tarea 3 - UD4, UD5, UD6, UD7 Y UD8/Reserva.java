@@ -32,14 +32,8 @@ public class Reserva {
 
 	public int diasParaDevolucion() {
 		
-		if(LocalDate.now().isBefore(fechaDevolucionPrevista)) {
 			Period diasParaDevolucion = Period.between(LocalDate.now(), fechaDevolucionPrevista);
 			return diasParaDevolucion.getDays();
-		}
-		else {
-			Period diasParaDevolucion = Period.between(fechaDevolucionPrevista, LocalDate.now());
-			return -diasParaDevolucion.getDays();
-		}
 	}
 	
 	public float calcularImporteFinal() {
@@ -136,12 +130,7 @@ public class Reserva {
 		fechaDevolucionPrevista = this.fechaInicio.plusDays(diasAlquiler);
 		return fechaDevolucionPrevista;
 	}
-
-//	public void setFechaDevolucionPrevista(LocalDate fecha) {
-//		fechaDevolucionPrevista = this.fechaInicio.plusDays(diasAlquiler);
-//		this.fechaDevolucionPrevista = fechaDevolucionPrevista;
-//	}
-	
+		
 	
 	
 	public boolean isEstado() {
@@ -160,7 +149,7 @@ public class Reserva {
 	
 	@Override
 	public String toString() {
-		return "El cliente es: " + this.getCliente() + ". Su código de reserva es: " + this.getCodigo() + ". Rentó el vehiculo por " + this.getDiasAlquiler() + " días a un precio diario de " + this.getTarifaDiaria() + " euros el día " + this.getFechaInicio() + " lo tiene que devolver el día " + this.getFechaDevolucionPrevista() + " y pagar una tarifa de " + this.calcularImporteFinal() + "€." + " Quedan " + this.diasParaDevolucion() + " días para que el cliente devuelva el vehiculo.";
+		return "Reserva procesada correctamente. El cliente es: " + this.getCliente() + ". Su código de reserva es: " + this.getCodigo() + ". Rentó el vehiculo por " + this.getDiasAlquiler() + " días a un precio diario de " + this.getTarifaDiaria() + " euros el día " + this.getFechaInicio() + " lo tiene que devolver el día " + this.getFechaDevolucionPrevista() + " y pagar una tarifa de " + String.format("%.2f", this.calcularImporteFinal()) + "€." + " Quedan " + this.diasParaDevolucion() + " días para que el cliente devuelva el vehiculo.";
 	}
 	
 	

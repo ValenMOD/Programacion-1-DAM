@@ -10,7 +10,8 @@ public class ReservaElectrico extends Reserva {
 
 	
 	ReservaElectrico(String codigo, String cliente, float tarifaDiaria, int diasAlquiler, LocalDate fechaInicio, boolean incluyeCableCarga) {
-		super(codigo, cliente, tarifaDiaria, diasAlquiler, fechaInicio);
+		super(cliente, tarifaDiaria, diasAlquiler, fechaInicio);
+		this.setCodigo();
 		isIncluyyeCableCarga(incluyeCableCarga);
 	
 	}

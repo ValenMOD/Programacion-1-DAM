@@ -10,8 +10,9 @@ public class ReservaLujo extends Reserva {
 	private String choferAsignado;
 	
 	
-	ReservaLujo(String codigo, String cliente, float tarifaDiaria, int diasAlquiler, LocalDate fechaInicio, String choferAsignado) {
-		super(codigo, cliente, tarifaDiaria, diasAlquiler, fechaInicio);
+	ReservaLujo(String cliente, float tarifaDiaria, int diasAlquiler, LocalDate fechaInicio, String choferAsignado) {
+		super(cliente, tarifaDiaria, diasAlquiler, fechaInicio);
+		this.setCodigo();
 		setChoferAsignado(choferAsignado);
 	}
 

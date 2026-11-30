@@ -52,12 +52,15 @@ public class Principal {
 //		System.out.println(l1.getSeguroPremium());
 		
 		
-		Reserva prueba = new Reserva("ACB", "Valen", 50, 2, LocalDate.now());
+		
+		
+		
+		Reserva prueba = new Reserva("Valen", 50, 2, LocalDate.now());
 		System.out.println(prueba.getFechaInicio());
 		System.out.println(prueba.calcularImporteFinal());
 		System.out.println(prueba.getFechaDevolucionPrevista());
 		
-		Reserva prueba2 = new Reserva("ZYX", "Torres", 80, 4, LocalDate.of(2026, 11, 11));
+		Reserva prueba2 = new Reserva("Torres", 80, 4, LocalDate.of(2026, 11, 11));
 		System.out.println(prueba);
 		System.out.println(prueba2);
 		
@@ -69,10 +72,13 @@ public class Principal {
 		Reserva re1 = new ReservaElectrico("ELEX", "Noa", 50, 3, LocalDate.of(2026, 11, 28), true);
 		System.out.println(re1);
 		
-		Reserva rf1 = new ReservaFurgoneta("QWERTY", "Pablo", 75.5f, 9, LocalDate.of(2026, 12, 2), 8000);
+		Reserva rf1 = new ReservaFurgoneta("Pablo", 75.5f, 9, LocalDate.of(2026, 12, 2), 8000);
 		System.out.println(rf1);
 		
-		Reserva rl1 = new ReservaLujo("VIP", "Miguel", 120, 1, LocalDate.now(), "Javier");
+		Reserva rl1 = new ReservaLujo("Miguel", 120, 1, LocalDate.now(), "Javier");
 		System.out.println(rl1);
+		
+		Reserva rPrueba = new Reserva("Valentin Torres", 60, 3, LocalDate.of(2026, 12, 1));
+		System.out.println(rPrueba);
 	}
 }

@@ -2,10 +2,11 @@ package torresValentin;
 
 import java.time.LocalDate;
 import java.time.Period;
+import java.util.Random;
 
 public class Reserva {
 
-	private String codigo;
+	private String codigo = "RES-";
 	private String cliente;
 	private float tarifaDiaria;
 	private int diasAlquiler;
@@ -20,8 +21,8 @@ public class Reserva {
 	
 	
 	
-	Reserva(String codigo , String cliente , float tarifaDiaria , int diasAlquiler , LocalDate fechaInicio) {
-		setCodigo(codigo);
+	Reserva(String cliente , float tarifaDiaria , int diasAlquiler , LocalDate fechaInicio) {
+		setCodigo();
 		setCliente(cliente);
 		setTarifaDiaria(tarifaDiaria);
 		setDiasAlquiler(diasAlquiler);
@@ -60,8 +61,32 @@ public class Reserva {
 		return codigo;
 	}
 
-	public void setCodigo(String codigo) {
-		this.codigo = codigo;
+	public String setCodigo() {
+		
+		this.codigo = "RES-";
+		
+		char numeros[] = {'0' , '1' , '2' , '3' , '4' , '5' , '6' , '7' , '8' , '9'};
+		char letras[] = {'A' , 'B' , 'C' , 'D', 'E' , 'F' , 'G' , 'H' , 'I' , 'J' , 'K' , 'L', 'M' , 'N' , 'O' , 'P', 'Q' , 'R' , 'S' , 'T', 'U' , 'V' , 'W' , 'X', 'Y' , 'Z'};
+		
+		Random aleatorio = new Random();
+		
+		for(int i = 0; i < 4; i++) {
+			
+			char valorNumero = numeros[aleatorio.nextInt(0 , numeros.length)];
+			this.codigo = this.codigo + valorNumero;
+			
+			}
+		
+		this.codigo = this.codigo + "-";
+		
+		for(int i = 0; i < 2; i++) {
+			
+			char valorLetra = letras[aleatorio.nextInt(0 , letras.length)];
+			this.codigo = this.codigo + valorLetra;
+			
+			}
+		
+		return this.codigo;
 	}
 
 	

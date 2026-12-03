@@ -5,42 +5,53 @@ import java.time.LocalDate;
 public class ReservaFurgoneta extends Reserva {
 	
 
-	private int suplementoCarga;
+	private final int suplementoCarga = 50;
 	
-	private double capacidadKg;
+	private static final double capacidadKg = 3500;
 	
+	private double capacidadKgReal;
 	
-	ReservaFurgoneta(String cliente, float tarifaDiaria, int diasAlquiler, LocalDate fechaInicio, double capacidadKg) {
+	ReservaFurgoneta(String cliente, float tarifaDiaria, int diasAlquiler, LocalDate fechaInicio, double capacidadKgReal) {
 		super(cliente, tarifaDiaria, diasAlquiler, fechaInicio);
-		this.setCodigo();
-		setCapacidadKg(capacidadKg);
+		setCapacidadKgReal(capacidadKgReal);
 	}
+	
+	
 	
 	
 	public int getSuplementoCarga() {
 		return suplementoCarga;
 	}
-
-	public void setSuplementoCarga(int suplementoCarga) {
-		this.suplementoCarga = suplementoCarga;
-	}
-
+	
 	
 	
 	public double getCapacidadKg() {
 		return capacidadKg;
 	}
 
-	public void setCapacidadKg(double capacidadKg) {
-		this.capacidadKg = capacidadKg;
+	
+	
+	public double getCapacidadKgReal() {
+		return capacidadKgReal;
 	}
 
-	
+	public void setCapacidadKgReal(double capacidadKgReal) {
+		this.capacidadKgReal = capacidadKgReal;
+	}
+
+
+
 	@Override
 	public float calcularImporteFinal() {
-		//Hay que añadirle el suplemento.
-		float tarifa = this.getTarifaDiaria() * this.getDiasAlquiler();
-		float ivaTarifa = tarifa * this.getIva();
+		float tarifa = getTarifaDiaria() * getDiasAlquiler();
+		
+		if(capacidadKgReal > getCapacidadKg()) {
+			
+			tarifa = tarifa + suplementoCarga;
+			
+			}
+		
+		float ivaTarifa = tarifa * getIva();
 		float tarifaTotal = tarifa + ivaTarifa;
 		return tarifaTotal;
 		
@@ -50,7 +61,17 @@ public class ReservaFurgoneta extends Reserva {
 	
 	@Override
 	public String toString() {
-		return "Furgoneta reservada correctamente. El cliente es: " + this.getCliente() + ". Su código de reserva es: " + this.getCodigo() + ". Rentó la FURGONETA por " + this.getDiasAlquiler() + " días a un precio diario de " + this.getTarifaDiaria() + " euros el día " + this.getFechaInicio() + " lo tiene que devolver el día " + this.getFechaDevolucionPrevista() + " y pagar una tarifa de " + String.format("%.2f", this.calcularImporteFinal()) + "€." + " Quedan " + this.diasParaDevolucion() + " días para que el cliente devuelva la FURGONETA. La furgoneta tiene una capacidad máxima de " + this.getCapacidadKg() + " kilos.";
+		if(capacidadKgReal > getCapacidadKg()) {
+			
+			return "Furgoneta reservada correctamente. El cliente es: " + getCliente() + ". Su código de reserva es: " + getCodigo() + ". Rentó la FURGONETA por " + getDiasAlquiler() + " días a un precio diario de " + getTarifaDiaria() + " euros el día " + getFechaInicio() + " lo tiene que devolver el día " + getFechaDevolucionPrevista() + " y pagar una tarifa de " + String.format("%.2f", calcularImporteFinal()) + "€." + " Quedan " + diasParaDevolucion() + " días para que el cliente devuelva la FURGONETA. La furgoneta tiene una capacidad máxima de " + getCapacidadKgReal() + " kilos. Pero el máximo permitido es de " + getCapacidadKg() + " kilos por lo que se le sumó un importe de 50€.";
+			
+			}
+		
+		else {
+			
+			return "Furgoneta reservada correctamente. El cliente es: " + getCliente() + ". Su código de reserva es: " + getCodigo() + ". Rentó la FURGONETA por " + getDiasAlquiler() + " días a un precio diario de " + getTarifaDiaria() + " euros el día " + getFechaInicio() + " lo tiene que devolver el día " + getFechaDevolucionPrevista() + " y pagar una tarifa de " + String.format("%.2f", calcularImporteFinal()) + "€." + " Quedan " + diasParaDevolucion() + " días para que el cliente devuelva la FURGONETA. La furgoneta tiene una capacidad máxima de " + getCapacidadKgReal() + " kilos.";
+
+			}
 	}
 
 	

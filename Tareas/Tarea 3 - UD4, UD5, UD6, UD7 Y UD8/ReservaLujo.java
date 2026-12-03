@@ -12,7 +12,6 @@ public class ReservaLujo extends Reserva {
 	
 	ReservaLujo(String cliente, float tarifaDiaria, int diasAlquiler, LocalDate fechaInicio, String choferAsignado) {
 		super(cliente, tarifaDiaria, diasAlquiler, fechaInicio);
-		this.setCodigo();
 		setChoferAsignado(choferAsignado);
 	}
 
@@ -39,8 +38,8 @@ public class ReservaLujo extends Reserva {
 	@Override
 	public float calcularImporteFinal() {
 		
-		float tarifa = this.getTarifaDiaria() * this.getDiasAlquiler() + (this.getSeguroPremium());
-		float ivaTarifa = tarifa * this.getIva();
+		float tarifa = getTarifaDiaria() * getDiasAlquiler() + (getSeguroPremium());
+		float ivaTarifa = tarifa * getIva();
 		float tarifaTotal = tarifa + ivaTarifa;
 		return tarifaTotal;
 		
@@ -50,7 +49,7 @@ public class ReservaLujo extends Reserva {
 	
 	@Override
 	public String toString() {
-		return "Reserva de lujo gestionada correctamente. El cliente es: " + this.getCliente() + ". Su código de reserva es: " + this.getCodigo() + ". Rentó el vehículo de lujo por " + this.getDiasAlquiler() + " días a un precio diario de " + this.getTarifaDiaria() + " euros el día " + this.getFechaInicio() + " lo tiene que devolver el día " + this.getFechaDevolucionPrevista() + " y pagar una tarifa de " + String.format("%.2f", this.calcularImporteFinal()) + "€. Ya que este incluye un seguro premium." + " Quedan " + this.diasParaDevolucion() + " días para que el cliente devuelva el vehículo de lujo. El chofer es " + this.getChoferAsignado() + ".";
+		return "Reserva de lujo gestionada correctamente. El cliente es: " + getCliente() + ". Su código de reserva es: " + getCodigo() + ". Rentó el vehículo de lujo por " + getDiasAlquiler() + " días a un precio diario de " + getTarifaDiaria() + " euros el día " + getFechaInicio() + " lo tiene que devolver el día " + getFechaDevolucionPrevista() + " y pagar una tarifa de " + String.format("%.2f", calcularImporteFinal()) + "€. Ya que este incluye un seguro premium." + " Quedan " + diasParaDevolucion() + " días para que el cliente devuelva el vehículo de lujo. El chofer es " + getChoferAsignado() + ".";
 	}
 
 	

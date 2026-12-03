@@ -11,7 +11,6 @@ public class ReservaElectrico extends Reserva {
 	
 	ReservaElectrico(String codigo, String cliente, float tarifaDiaria, int diasAlquiler, LocalDate fechaInicio, boolean incluyeCableCarga) {
 		super(cliente, tarifaDiaria, diasAlquiler, fechaInicio);
-		this.setCodigo();
 		isIncluyyeCableCarga(incluyeCableCarga);
 	
 	}
@@ -45,8 +44,8 @@ public class ReservaElectrico extends Reserva {
 	@Override
 	public float calcularImporteFinal() {
 		
-		float tarifa = this.getTarifaDiaria() * this.getDiasAlquiler();
-		float descuentoTarifa = tarifa * this.getDescuentoEco();
+		float tarifa = getTarifaDiaria() * getDiasAlquiler();
+		float descuentoTarifa = tarifa * getDescuentoEco();
 		float tarifaConDescuento = tarifa - descuentoTarifa;
 		float ivaTarifa = tarifaConDescuento * getIva();
 		float tarifaTotal = tarifaConDescuento + ivaTarifa;
@@ -56,6 +55,6 @@ public class ReservaElectrico extends Reserva {
 	
 	@Override
 	public String toString() {
-		return "Eléctrico reservado correctamente. El cliente es: " + this.getCliente() + ". Su código de reserva es: " + this.getCodigo() + ". Rentó el ELÉCTRICO por " + this.getDiasAlquiler() + " días a un precio diario de " + this.getTarifaDiaria() + " euros el día " + this.getFechaInicio() + " lo tiene que devolver el día " + this.getFechaDevolucionPrevista() + " y pagar una tarifa de " + String.format("%.2f", this.calcularImporteFinal()) + "€." + " Quedan " + this.diasParaDevolucion() + " días para que el cliente devuelva el ELÉCTRICO." + " Incluye cable de carga? " + this.isIncluyyeCableCarga(incluyyeCableCarga);
+		return "Eléctrico reservado correctamente. El cliente es: " + getCliente() + ". Su código de reserva es: " + getCodigo() + ". Rentó el ELÉCTRICO por " + getDiasAlquiler() + " días a un precio diario de " + getTarifaDiaria() + " euros el día " + getFechaInicio() + " lo tiene que devolver el día " + getFechaDevolucionPrevista() + " y pagar una tarifa de " + String.format("%.2f", calcularImporteFinal()) + "€." + " Quedan " + diasParaDevolucion() + " días para que el cliente devuelva el ELÉCTRICO." + " Incluye cable de carga? " + isIncluyyeCableCarga(incluyyeCableCarga);
 	}
 }

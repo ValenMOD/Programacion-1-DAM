@@ -66,6 +66,11 @@ public class Reserva {
 	
 	public void cerrarReserva(int dia , int mes , int anyo) {
 		
+		calcularImporteFinal();
+		this.devuelto = true;
+		this.estado = EstadoReserva.FINALIZADA;
+		setFechaDevolucionReal(LocalDate.of(anyo, mes, dia));
+		
 	}
 
 	

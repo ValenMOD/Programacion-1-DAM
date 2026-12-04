@@ -33,10 +33,13 @@ public class Principal {
 		System.out.println();
 		
 		
-		Reserva rPrueba = new Reserva("Valentin Torres", 50, 4, LocalDate.of(2026, 12, 22));
+		Reserva rPrueba = new Reserva("Valentin Torres", 50, 4, LocalDate.of(2026, 12, 2));
 		System.out.println(rPrueba);
 		System.out.println(rPrueba.getEstado());
-		rPrueba.cerrarReserva();
+		System.out.println(rPrueba.getFechaDevolucionReal());
+		rPrueba.cerrarReserva(4, 12, 2026);;
 		System.out.println(rPrueba.getEstado());
+		System.out.println(rPrueba.getFechaDevolucionReal());
+
 	}
 }

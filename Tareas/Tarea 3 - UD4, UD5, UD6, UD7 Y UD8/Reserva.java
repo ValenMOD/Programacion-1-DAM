@@ -15,9 +15,9 @@ public class Reserva {
 	private float importeFinal;
 	private LocalDate fechaInicio;
 	private LocalDate fechaDevolucionPrevista;
-	//Agregar fechas
-	
-	private boolean estado;
+	private LocalDate fechaDevolucionReal;
+	private EstadoReserva estado;
+	private boolean devuelto = false;
 	private final static float iva = 0.21f;
 	
 	
@@ -28,6 +28,14 @@ public class Reserva {
 		setTarifaDiaria(tarifaDiaria);
 		setDiasAlquiler(diasAlquiler);
 		setFechaInicio(fechaInicio);
+		getFechaDevolucionPrevista();
+		
+		if(!getFechaInicio().isAfter(LocalDate.now())) {
+			
+			setEstado();
+			
+			}
+		
 	}
 	
 	
@@ -47,11 +55,16 @@ public class Reserva {
 		
 	}
 	
-	private void cerrarReserva() {
+	public void cerrarReserva() {
+		
+		calcularImporteFinal();
+		this.devuelto = true;
+		this.estado = EstadoReserva.FINALIZADA;
+		setFechaDevolucionReal(LocalDate.now());
 		
 	}
 	
-	private void cerrarReserva(int dia , int mes , int anyo) {
+	public void cerrarReserva(int dia , int mes , int anyo) {
 		
 	}
 
@@ -149,16 +162,52 @@ public class Reserva {
 		
 	
 	
-	public boolean isEstado() {
+	public LocalDate getFechaDevolucionReal() {
+		return fechaDevolucionReal;
+	}
+
+	public void setFechaDevolucionReal(LocalDate fechaDevolucionReal) {
+		this.fechaDevolucionReal = fechaDevolucionReal;
+	}
+
+
+
+	public EstadoReserva getEstado() {
 		return estado;
 	}
 
-	public void setEstado(boolean estado) {
-		this.estado = estado;
+	public void setEstado() {
+		
+		if(fechaDevolucionPrevista.isBefore(LocalDate.now()) && !devuelto) {
+			
+			this.estado = EstadoReserva.RETRASADA;
+			
+			}
+		else if (!fechaDevolucionPrevista.isBefore(LocalDate.now()) && !devuelto) {
+			
+			this.estado = EstadoReserva.ACTIVA;
+			
+			}
+		else {
+			
+			this.estado = EstadoReserva.FINALIZADA;
+			
+			}
+		
 	}
 
 	
 	
+	public boolean isDevuelto() {
+		return devuelto;
+	}
+
+	public void devolverVehiculo() {
+		this.devuelto = true;
+	}
+
+
+
 	public float getIva() {
 		return iva;
 	}

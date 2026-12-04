@@ -44,10 +44,10 @@ public class ReservaElectrico extends Reserva {
 	@Override
 	public float calcularImporteFinal() {
 		
-		float tarifa = getTarifaDiaria() * getDiasAlquiler();
+		float tarifa = super.getTarifaDiaria() * super.getDiasAlquiler();
 		float descuentoTarifa = tarifa * getDescuentoEco();
 		float tarifaConDescuento = tarifa - descuentoTarifa;
-		float ivaTarifa = tarifaConDescuento * getIva();
+		float ivaTarifa = tarifaConDescuento * super.getIva();
 		float tarifaTotal = tarifaConDescuento + ivaTarifa;
 		return tarifaTotal;
 		
@@ -55,6 +55,6 @@ public class ReservaElectrico extends Reserva {
 	
 	@Override
 	public String toString() {
-		return "Eléctrico reservado correctamente. El cliente es: " + getCliente() + ". Su código de reserva es: " + getCodigo() + ". Rentó el ELÉCTRICO por " + getDiasAlquiler() + " días a un precio diario de " + getTarifaDiaria() + " euros el día " + getFechaInicio().getDayOfMonth() + " de " + getFechaInicio().getMonth() + " de " + getFechaInicio().getYear() + " lo tiene que devolver el día " + getFechaDevolucionPrevista().getDayOfMonth() + " de " + getFechaDevolucionPrevista().getMonth() + " de " + getFechaDevolucionPrevista().getYear()   + " y pagar una tarifa de " + String.format("%.2f", calcularImporteFinal()) + "€." + " Quedan " + diasParaDevolucion() + " días para que el cliente devuelva el ELÉCTRICO." + " Incluye cable de carga? " + isIncluyyeCableCarga(incluyyeCableCarga);
+		return "Eléctrico reservado correctamente. El cliente es: " + super.getCliente() + ". Su código de reserva es: " + super.getCodigo() + ". Rentó el ELÉCTRICO por " + super.getDiasAlquiler() + " días a un precio diario de " + super.getTarifaDiaria() + " euros el día " + super.getFechaInicio().getDayOfMonth() + " de " + super.getFechaInicio().getMonth() + " de " + super.getFechaInicio().getYear() + " lo tiene que devolver el día " + super.getFechaDevolucionPrevista().getDayOfMonth() + " de " + super.getFechaDevolucionPrevista().getMonth() + " de " + super.getFechaDevolucionPrevista().getYear()   + " y pagar una tarifa de " + String.format("%.2f", calcularImporteFinal()) + "€." + " Quedan " + super.diasParaDevolucion() + " días para que el cliente devuelva el ELÉCTRICO." + " Incluye cable de carga? " + isIncluyyeCableCarga(incluyyeCableCarga);
 	}
 }

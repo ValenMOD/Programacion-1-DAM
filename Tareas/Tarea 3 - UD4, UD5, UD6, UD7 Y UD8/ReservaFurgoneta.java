@@ -57,7 +57,11 @@ public class ReservaFurgoneta extends Reserva {
 		
 	}
 	
-	
+	@Override
+	public float getImporteFinal() {
+		calcularImporteFinal();
+		return calcularImporteFinal();
+	}
 	
 	@Override
 	public String toString() {
@@ -72,6 +76,15 @@ public class ReservaFurgoneta extends Reserva {
 			return "Furgoneta reservada correctamente. El cliente es: " + super.getCliente() + ". Su código de reserva es: " + super.getCodigo() + ". Rentó la FURGONETA por " + super.getDiasAlquiler() + " días a un precio diario de " + super.getTarifaDiaria() + " euros el día " + super.getFechaInicio().getDayOfMonth() + " de " + super.getFechaInicio().getMonth() + " de " + super.getFechaInicio().getYear()  + " lo tiene que devolver el día " + super.getFechaDevolucionPrevista().getDayOfMonth() + " de " + super.getFechaDevolucionPrevista().getMonth() + " de " + super.getFechaDevolucionPrevista().getYear()   + " y pagar una tarifa de " + String.format("%.2f", calcularImporteFinal()) + "€." + " Quedan " + super.diasParaDevolucion() + " días para que el cliente devuelva la FURGONETA. La furgoneta tiene una capacidad máxima de " + getCapacidadKgReal() + " kilos.";
 
 			}
+	}
+
+
+
+
+	@Override
+	public String exportar(Reserva reserva) {
+		// TODO Auto-generated method stub
+		return super.getCodigo() + "_" + super.getCliente() + "_" + super.getTarifaDiaria() + "_" + super.getDiasAlquiler() + "_" + this.getImporteFinal() + "_" + super.getFechaInicio() + "_" + super.getFechaDevolucionPrevista() + "_" + super.getFechaDevolucionReal() + "_" + super.getEstado() + "_" + this.getCapacidadKgReal();
 	}
 
 	

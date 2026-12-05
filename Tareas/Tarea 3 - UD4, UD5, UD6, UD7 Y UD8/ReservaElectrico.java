@@ -27,15 +27,14 @@ public class ReservaElectrico extends Reserva {
 	
 
 	public void setTRUEIncluyyeCableCarga() {
-		incluyyeCableCarga = true;
+		this.incluyyeCableCarga = true;
 	}
 	
 	public void setFALSEIncluyyeCableCarga() {
-		incluyyeCableCarga = false;
+		this.incluyyeCableCarga = false;
 	}
 
-	public boolean isIncluyyeCableCarga(boolean incluyeCableCarga) {
-		this.incluyyeCableCarga = incluyeCableCarga;
+	public boolean isIncluyyeCableCarga() {
 		return this.incluyyeCableCarga;
 	}
 
@@ -54,7 +53,22 @@ public class ReservaElectrico extends Reserva {
 	}
 	
 	@Override
+	public float getImporteFinal() {
+		calcularImporteFinal();
+		return calcularImporteFinal();
+	}
+	
+	@Override
 	public String toString() {
 		return "Eléctrico reservado correctamente. El cliente es: " + super.getCliente() + ". Su código de reserva es: " + super.getCodigo() + ". Rentó el ELÉCTRICO por " + super.getDiasAlquiler() + " días a un precio diario de " + super.getTarifaDiaria() + " euros el día " + super.getFechaInicio().getDayOfMonth() + " de " + super.getFechaInicio().getMonth() + " de " + super.getFechaInicio().getYear() + " lo tiene que devolver el día " + super.getFechaDevolucionPrevista().getDayOfMonth() + " de " + super.getFechaDevolucionPrevista().getMonth() + " de " + super.getFechaDevolucionPrevista().getYear()   + " y pagar una tarifa de " + String.format("%.2f", calcularImporteFinal()) + "€." + " Quedan " + super.diasParaDevolucion() + " días para que el cliente devuelva el ELÉCTRICO." + " Incluye cable de carga? " + isIncluyyeCableCarga(incluyyeCableCarga);
+	}
+
+
+
+
+	@Override
+	public String exportar(Reserva reserva) {
+		// TODO Auto-generated method stub
+		return super.getCodigo() + "_" + super.getCliente() + "_" + super.getTarifaDiaria() + "_" + super.getDiasAlquiler() + "_" + this.getImporteFinal() + "_" + super.getFechaInicio() + "_" + super.getFechaDevolucionPrevista() + "_" + super.getFechaDevolucionReal() + "_" + super.getEstado() + "_" + this.isIncluyyeCableCarga();
 	}
 }

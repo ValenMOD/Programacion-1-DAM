@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.time.Period;
 import java.util.Random;
 
-public class Reserva {
+public class Reserva implements Exportable {
 
 	enum EstadoReserva {RETRASADA , FINALIZADA , ACTIVA};
 	
@@ -222,6 +222,14 @@ public class Reserva {
 	@Override
 	public String toString() {
 		return "Reserva procesada correctamente. El cliente es: " + getCliente() + ". Su código de reserva es: " + getCodigo() + ". Rentó el vehiculo por " + getDiasAlquiler() + " días a un precio diario de " + getTarifaDiaria() + " euros el día " + getFechaInicio().getDayOfMonth() + " de " + getFechaInicio().getMonth() + " de " + getFechaInicio().getYear() + " lo tiene que devolver el día " + getFechaDevolucionPrevista().getDayOfMonth() + " de " + getFechaDevolucionPrevista().getMonth() + " de " + getFechaDevolucionPrevista().getYear()  + " y pagar una tarifa de " + String.format("%.2f", calcularImporteFinal()) + "€." + " Quedan " + diasParaDevolucion() + " días para que el cliente devuelva el vehiculo.";
+	}
+
+
+
+	@Override
+	public String exportar(Reserva reserva) {
+		// TODO Auto-generated method stub
+		return this.getCodigo() + "_" + this.getCliente() + "_" + this.getTarifaDiaria() + "_" + this.getDiasAlquiler() + "_" + this.getImporteFinal() + "_" + this.getFechaInicio() + "_" + this.getFechaDevolucionPrevista() + "_" + this.getFechaDevolucionReal() + "_" + this.getEstado();
 	}
 	
 	

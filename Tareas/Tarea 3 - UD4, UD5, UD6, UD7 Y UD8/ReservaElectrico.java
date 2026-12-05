@@ -27,14 +27,15 @@ public class ReservaElectrico extends Reserva {
 	
 
 	public void setTRUEIncluyyeCableCarga() {
-		this.incluyyeCableCarga = true;
+		incluyyeCableCarga = true;
 	}
 	
 	public void setFALSEIncluyyeCableCarga() {
-		this.incluyyeCableCarga = false;
+		incluyyeCableCarga = false;
 	}
 
-	public boolean isIncluyyeCableCarga() {
+	public boolean isIncluyyeCableCarga(boolean incluyeCableCarga) {
+		this.incluyyeCableCarga = incluyeCableCarga;
 		return this.incluyyeCableCarga;
 	}
 
@@ -69,6 +70,6 @@ public class ReservaElectrico extends Reserva {
 	@Override
 	public String exportar(Reserva reserva) {
 		// TODO Auto-generated method stub
-		return super.getCodigo() + "_" + super.getCliente() + "_" + super.getTarifaDiaria() + "_" + super.getDiasAlquiler() + "_" + this.getImporteFinal() + "_" + super.getFechaInicio() + "_" + super.getFechaDevolucionPrevista() + "_" + super.getFechaDevolucionReal() + "_" + super.getEstado() + "_" + this.isIncluyyeCableCarga();
+		return super.getCodigo() + "_" + super.getCliente() + "_" + super.getTarifaDiaria() + "_" + super.getDiasAlquiler() + "_" + this.getImporteFinal() + "_" + super.getFechaInicio() + "_" + super.getFechaDevolucionPrevista() + "_" + super.getFechaDevolucionReal() + "_" + super.getEstado() + "_" + this.isIncluyyeCableCarga(incluyyeCableCarga);
 	}
 }

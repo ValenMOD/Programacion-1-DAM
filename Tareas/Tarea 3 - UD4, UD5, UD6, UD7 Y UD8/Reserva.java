@@ -17,7 +17,7 @@ public class Reserva implements Exportable {
 	private LocalDate fechaDevolucionPrevista;
 	private LocalDate fechaDevolucionReal;
 	private EstadoReserva estado;
-	private boolean devuelto = false;
+	private boolean devuelto;
 	private final static float iva = 0.21f;
 	
 	

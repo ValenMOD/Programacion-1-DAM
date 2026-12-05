@@ -4,8 +4,9 @@ import java.time.LocalDate;
 
 public class ReservaTurismo extends Reserva {
 	
-	ReservaTurismo(String codigo, String cliente, float tarifaDiaria, int diasAlquiler, LocalDate fechaInicio) {
+	ReservaTurismo(String cliente, float tarifaDiaria, int diasAlquiler, LocalDate fechaInicio) {
 		super(cliente, tarifaDiaria, diasAlquiler, fechaInicio);
+		
 		
 	}
 

@@ -94,12 +94,14 @@ public class Principal {
 		reservas.add(rl1);
 		reservas.add(prueba);
 
-		for(Reserva res : reservas) {
-			System.out.println(res);
-		}
+		
 		
 		String salir = null;
 		do {
+			
+			for(Reserva res : reservas) {
+				System.out.println(res);
+			}
 			
 			System.out.println("Elige una opción.");
 			System.out.println("1. Registrar nueva reserva.");
@@ -250,8 +252,9 @@ public class Principal {
 					boolean encontrado = false;
 					for(Reserva res : reservas) {
 						
-						if(codigo.equals(res)) {
+						if(codigo.equals(res.getCodigo())) {
 							
+							System.out.println("El importe total a pagar es de " + res.calcularImporteFinal() + " euros.");
 							res.cerrarReserva();
 							
 							encontrado = true;

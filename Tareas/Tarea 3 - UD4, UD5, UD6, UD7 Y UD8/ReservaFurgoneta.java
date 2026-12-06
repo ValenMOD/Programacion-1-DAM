@@ -11,6 +11,8 @@ public class ReservaFurgoneta extends Reserva {
 	
 	private double capacidadKgReal;
 	
+	private final int margenEntregaCortesia = 2;
+	
 	ReservaFurgoneta(String cliente, float tarifaDiaria, int diasAlquiler, LocalDate fechaInicio, double capacidadKgReal) {
 		super(cliente, tarifaDiaria, diasAlquiler, fechaInicio);
 		setCapacidadKgReal(capacidadKgReal);
@@ -41,6 +43,13 @@ public class ReservaFurgoneta extends Reserva {
 
 
 
+	public int getMargenEntregaCortesia() {
+		return margenEntregaCortesia;
+	}
+
+
+
+
 	@Override
 	public float calcularImporteFinal() {
 		float tarifa = super.getTarifaDiaria() * super.getDiasAlquiler();
@@ -67,13 +76,13 @@ public class ReservaFurgoneta extends Reserva {
 	public String toString() {
 		if(capacidadKgReal > getCapacidadKg()) {
 			
-			return "Furgoneta reservada correctamente. El cliente es: " + super.getCliente() + ". Su código de reserva es: " + super.getCodigo() + ". Rentó la FURGONETA por " + super.getDiasAlquiler() + " días a un precio diario de " + super.getTarifaDiaria() + " euros el día " + super.getFechaInicio().getDayOfMonth() + " de " + super.getFechaInicio().getMonth() + " de " + super.getFechaInicio().getYear()  + " lo tiene que devolver el día " + super.getFechaDevolucionPrevista().getDayOfMonth() + " de " + super.getFechaDevolucionPrevista().getMonth() + " de " + super.getFechaDevolucionPrevista().getYear()  + " y pagar una tarifa de " + String.format("%.2f", calcularImporteFinal()) + "€." + " Quedan " + super.diasParaDevolucion() + " días para que el cliente devuelva la FURGONETA. La furgoneta tiene una capacidad máxima de " + getCapacidadKgReal() + " kilos. Pero el máximo permitido es de " + getCapacidadKg() + " kilos por lo que se le sumó un importe de " + getSuplementoCarga() + "€.";
+			return "Furgoneta reservada correctamente. El cliente es: " + super.getCliente() + ". Su código de reserva es: " + super.getCodigo() + ". Rentó la FURGONETA por " + super.getDiasAlquiler() + " días a un precio diario de " + super.getTarifaDiaria() + " euros el día " + super.getFechaInicio().getDayOfMonth() + " de " + super.getFechaInicio().getMonth() + " de " + super.getFechaInicio().getYear()  + " lo tiene que devolver el día " + super.getFechaDevolucionPrevista().getDayOfMonth() + " de " + super.getFechaDevolucionPrevista().getMonth() + " de " + super.getFechaDevolucionPrevista().getYear()  + " pero tiene un margen de cortesía de " + getMargenEntregaCortesia() + " días. Deberá pagar una tarifa de " + String.format("%.2f", calcularImporteFinal()) + "€." + " Quedan " + super.diasParaDevolucion() + " días para que el cliente devuelva la FURGONETA. La furgoneta tiene una capacidad máxima de " + getCapacidadKgReal() + " kilos. Pero el máximo permitido es de " + getCapacidadKg() + " kilos por lo que se le sumó un importe de " + getSuplementoCarga() + "€.";
 			
 			}
 		
 		else {
 			
-			return "Furgoneta reservada correctamente. El cliente es: " + super.getCliente() + ". Su código de reserva es: " + super.getCodigo() + ". Rentó la FURGONETA por " + super.getDiasAlquiler() + " días a un precio diario de " + super.getTarifaDiaria() + " euros el día " + super.getFechaInicio().getDayOfMonth() + " de " + super.getFechaInicio().getMonth() + " de " + super.getFechaInicio().getYear()  + " lo tiene que devolver el día " + super.getFechaDevolucionPrevista().getDayOfMonth() + " de " + super.getFechaDevolucionPrevista().getMonth() + " de " + super.getFechaDevolucionPrevista().getYear()   + " y pagar una tarifa de " + String.format("%.2f", calcularImporteFinal()) + "€." + " Quedan " + super.diasParaDevolucion() + " días para que el cliente devuelva la FURGONETA. La furgoneta tiene una capacidad máxima de " + getCapacidadKgReal() + " kilos.";
+			return "Furgoneta reservada correctamente. El cliente es: " + super.getCliente() + ". Su código de reserva es: " + super.getCodigo() + ". Rentó la FURGONETA por " + super.getDiasAlquiler() + " días a un precio diario de " + super.getTarifaDiaria() + " euros el día " + super.getFechaInicio().getDayOfMonth() + " de " + super.getFechaInicio().getMonth() + " de " + super.getFechaInicio().getYear()  + " lo tiene que devolver el día " + super.getFechaDevolucionPrevista().getDayOfMonth() + " de " + super.getFechaDevolucionPrevista().getMonth() + " de " + super.getFechaDevolucionPrevista().getYear()   + " pero tiene un margen de cortesía de " + getMargenEntregaCortesia() + " días. Deberá pagar una tarifa de " + String.format("%.2f", calcularImporteFinal()) + "€." + " Quedan " + super.diasParaDevolucion() + " días para que el cliente devuelva la FURGONETA. La furgoneta tiene una capacidad máxima de " + getCapacidadKgReal() + " kilos.";
 
 			}
 	}

@@ -9,6 +9,7 @@ public class ReservaLujo extends Reserva {
 	
 	private String choferAsignado;
 	
+	private final int margenEntregaCortesia = 3;
 	
 	ReservaLujo(String cliente, float tarifaDiaria, int diasAlquiler, LocalDate fechaInicio, String choferAsignado) {
 		super(cliente, tarifaDiaria, diasAlquiler, fechaInicio);
@@ -35,6 +36,14 @@ public class ReservaLujo extends Reserva {
 
 
 
+	public int getMargenEntregaCortesia() {
+		return margenEntregaCortesia;
+	}
+
+
+
+
+
 	@Override
 	public float calcularImporteFinal() {
 		
@@ -54,7 +63,7 @@ public class ReservaLujo extends Reserva {
 	
 	@Override
 	public String toString() {
-		return "Reserva de lujo gestionada correctamente. El cliente es: " + super.getCliente() + ". Su código de reserva es: " + super.getCodigo() + ". Rentó el vehículo de lujo por " + super.getDiasAlquiler() + " días a un precio diario de " + super.getTarifaDiaria() + " euros el día " + super.getFechaInicio().getDayOfMonth() + " de " + super.getFechaInicio().getMonth() + " de " + super.getFechaInicio().getYear()  + " lo tiene que devolver el día " + super.getFechaDevolucionPrevista().getDayOfMonth() + " de " + super.getFechaDevolucionPrevista().getMonth() + " de " + super.getFechaDevolucionPrevista().getYear()   + " y pagar una tarifa de " + String.format("%.2f", calcularImporteFinal()) + "€. Ya que este incluye un seguro premium." + " Quedan " + super.diasParaDevolucion() + " días para que el cliente devuelva el vehículo de lujo. El chofer es " + getChoferAsignado() + ".";
+		return "Reserva de lujo gestionada correctamente. El cliente es: " + super.getCliente() + ". Su código de reserva es: " + super.getCodigo() + ". Rentó el vehículo de lujo por " + super.getDiasAlquiler() + " días a un precio diario de " + super.getTarifaDiaria() + " euros el día " + super.getFechaInicio().getDayOfMonth() + " de " + super.getFechaInicio().getMonth() + " de " + super.getFechaInicio().getYear()  + " lo tiene que devolver el día " + super.getFechaDevolucionPrevista().getDayOfMonth() + " de " + super.getFechaDevolucionPrevista().getMonth() + " de " + super.getFechaDevolucionPrevista().getYear()   + " pero tiene un margen de cortesía de " + getMargenEntregaCortesia() + " días. Deberá pagar una tarifa de " + String.format("%.2f", calcularImporteFinal()) + "€. Ya que este incluye un seguro premium." + " Quedan " + super.diasParaDevolucion() + " días para que el cliente devuelva el vehículo de lujo. El chofer es " + getChoferAsignado() + ".";
 	}
 
 

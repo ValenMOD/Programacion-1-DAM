@@ -18,6 +18,7 @@ public class Reserva implements Exportable {
 	private LocalDate fechaDevolucionReal;
 	private EstadoReserva estado;
 	private boolean devuelto;
+	private final int margenEntregaCortesia = 0;
 	private final static float iva = 0.21f;
 	
 	
@@ -66,10 +67,20 @@ public class Reserva implements Exportable {
 	
 	public void cerrarReserva(int dia , int mes , int anyo) {
 		
-		calcularImporteFinal();
-		this.devuelto = true;
-		this.estado = EstadoReserva.FINALIZADA;
-		setFechaDevolucionReal(LocalDate.of(anyo, mes, dia));
+		if(!LocalDate.of(anyo, mes, dia).isBefore(LocalDate.now())) {
+		
+			calcularImporteFinal();
+			this.devuelto = true;
+			this.estado = EstadoReserva.FINALIZADA;
+			setFechaDevolucionReal(LocalDate.of(anyo, mes, dia));
+			
+			}
+		else {
+			
+			System.out.println("Por favor introduce una fecha válida.");
+						
+			}
+		
 		
 	}
 
@@ -219,6 +230,12 @@ public class Reserva implements Exportable {
 	
 	
 	
+	public int getMargenEntregaCortesia() {
+		return margenEntregaCortesia;
+	}
+	
+	
+	
 	@Override
 	public String toString() {
 		return "Reserva procesada correctamente. El cliente es: " + getCliente() + ". Su código de reserva es: " + getCodigo() + ". Rentó el vehiculo por " + getDiasAlquiler() + " días a un precio diario de " + getTarifaDiaria() + " euros el día " + getFechaInicio().getDayOfMonth() + " de " + getFechaInicio().getMonth() + " de " + getFechaInicio().getYear() + " lo tiene que devolver el día " + getFechaDevolucionPrevista().getDayOfMonth() + " de " + getFechaDevolucionPrevista().getMonth() + " de " + getFechaDevolucionPrevista().getYear()  + " y pagar una tarifa de " + String.format("%.2f", calcularImporteFinal()) + "€." + " Quedan " + diasParaDevolucion() + " días para que el cliente devuelva el vehiculo.";
@@ -231,6 +248,10 @@ public class Reserva implements Exportable {
 		// TODO Auto-generated method stub
 		return this.getCodigo() + "_" + this.getCliente() + "_" + this.getTarifaDiaria() + "_" + this.getDiasAlquiler() + "_" + this.getImporteFinal() + "_" + this.getFechaInicio() + "_" + this.getFechaDevolucionPrevista() + "_" + this.getFechaDevolucionReal() + "_" + this.getEstado();
 	}
+
+
+
+
 	
 	
 	

@@ -71,8 +71,6 @@ public class Principal {
 		
 		
 		Reserva prueba = new Reserva("Valen", 50, 4, LocalDate.now());
-		
-		Reserva prueba2 = new Reserva("Torres", 50, 4, LocalDate.of(2026, 11, 11));
 	
 		
 		System.out.println();
@@ -82,17 +80,12 @@ public class Principal {
 		
 		Reserva rf1 = new ReservaFurgoneta("Pablo", 50, 4, LocalDate.of(2026, 12, 5), 8000);
 		
-		Reserva re1 = new ReservaElectrico("ELEX", "Noa", 50, 4, LocalDate.of(2026, 11, 28), true);
+		Reserva re1 = new ReservaElectrico("Noa", 50, 4, LocalDate.of(2026, 11, 28), true);
 		
 		Reserva rl1 = new ReservaLujo("Miguel", 50, 4, LocalDate.now(), "Javier");
 		
 		
-		System.out.println();
-		
-		
-		Reserva rPrueba = new Reserva("Valentin Torres", 50, 4, LocalDate.of(2026, 12, 2));
-
-		rPrueba.cerrarReserva(4, 12, 2026);;
+		System.out.println();		
 
 		
 		reservas.add(rt1);
@@ -100,13 +93,15 @@ public class Principal {
 		reservas.add(re1);
 		reservas.add(rl1);
 		reservas.add(prueba);
-		reservas.add(prueba2);
-		reservas.add(rPrueba);
-		
-		
+
+		Scanner leer = new Scanner(System.in);
 		
 		String salir = null;
 		do {
+			
+			for(Reserva res : reservas) {
+				System.out.println(res);
+			}
 			
 			System.out.println("Elige una opción.");
 			System.out.println("1. Registrar nueva reserva.");
@@ -136,7 +131,7 @@ public class Principal {
 						case 1:
 							
 							String cliente = IO.readln("Introduzca el nombre del cliente: ");
-							float tarifaDiaria = Float.parseFloat(IO.readln("INtroduzca la tarifa diaria: "));
+							float tarifaDiaria = Float.parseFloat(IO.readln("Introduzca la tarifa diaria: "));
 							int diasAlquiler = Integer.parseInt(IO.readln("Introduzca los días de alquiler: "));	
 							String fechaInicio = IO.readln("Introduzca la fecha en la que alquila el vehículo (dd/mm/aaaa): ");
 
@@ -147,7 +142,6 @@ public class Principal {
 							
 							reservas.add(r);
 							
-							int y = 0;
 							int i = 1;
 							
 							for(Reserva res : reservas) {
@@ -157,21 +151,14 @@ public class Principal {
 								i++;
 								
 								}
-							
-//							for(int i = 1;i < reservas.size();i++) {
-//								
-//								System.out.println("--- RESERVA N°" + i + " ---");
-//								System.out.println(reservas.get(y));
-//								y++;
-//								
-//							}
+							break;
 							
 							
 							
 						case 2: 
 							
 							cliente = IO.readln("Introduzca el nombre del cliente: ");
-							tarifaDiaria = Float.parseFloat(IO.readln("INtroduzca la tarifa diaria: "));
+							tarifaDiaria = Float.parseFloat(IO.readln("Introduzca la tarifa diaria: "));
 							diasAlquiler = Integer.parseInt(IO.readln("Introduzca los días de alquiler: "));	
 							fechaInicio = IO.readln("Introduzca la fecha en la que alquila el vehículo (dd/mm/aaaa): ");
 							double capacidadRealKg = Double.parseDouble(IO.readln("Introduzca la capacidad de la furgoneta: "));
@@ -183,17 +170,153 @@ public class Principal {
 							
 							reservas.add(r);
 							
-							 y = 0;
+							i = 1;
+							
+							for(Reserva res : reservas) {
+								
+								System.out.println("--- RESERVA N°" + i + " ---");
+								System.out.println(res);
+								i++;
+								
+								}
+							break;
+							
 
-//							for(int i = 1;i < reservas.size();i++) {
-//								
-//								System.out.println("--- RESERVA N°" + i + " ---");
-//								System.out.println(reservas.get(y));
-//								y++;
-//								
-//							}
+							
+						case 3:
+							
+							cliente = IO.readln("Introduzca el nombre del cliente: ");
+							tarifaDiaria = Float.parseFloat(IO.readln("Introduzca la tarifa diaria: "));
+							diasAlquiler = Integer.parseInt(IO.readln("Introduzca los días de alquiler: "));	
+							fechaInicio = IO.readln("Introduzca la fecha en la que alquila el vehículo (dd/mm/aaaa): ");
+							boolean incluyeCableCarga = Boolean.parseBoolean(IO.readln("Incluye cable de carga? (true/false): "));
+							
+							formatoEntrada = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+							fechaInicioL = LocalDate.parse(fechaInicio , formatoEntrada);
+
+							r = new ReservaElectrico(cliente, tarifaDiaria, diasAlquiler, fechaInicioL, incluyeCableCarga);
+							
+							reservas.add(r);
+							
+							i = 1;
+							
+							for(Reserva res : reservas) {
+								
+								System.out.println("--- RESERVA N°" + i + " ---");
+								System.out.println(res);
+								i++;
+								
+								}
+							break;
+							
+							
+							
+						case 4:
+							
+							cliente = IO.readln("Introduzca el nombre del cliente: ");
+							tarifaDiaria = Float.parseFloat(IO.readln("Introduzca la tarifa diaria: "));
+							diasAlquiler = Integer.parseInt(IO.readln("Introduzca los días de alquiler: "));	
+							fechaInicio = IO.readln("Introduzca la fecha en la que alquila el vehículo (dd/mm/aaaa): ");
+							String choferAsignado = IO.readln("Introduce el nombre del chofer: ");
+							
+							formatoEntrada = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+							fechaInicioL = LocalDate.parse(fechaInicio , formatoEntrada);
+
+							r = new ReservaLujo(cliente, tarifaDiaria, diasAlquiler, fechaInicioL, choferAsignado);
+							
+							reservas.add(r);
+							
+							i = 1;
+							
+							for(Reserva res : reservas) {
+								
+								System.out.println("--- RESERVA N°" + i + " ---");
+								System.out.println(res);
+								i++;
+								
+								}
+							break;
+							
+							
+							
+						default:
+							break;
 						}
 					
+					
+					
+				case 2:
+					
+					String codigo = IO.readln("Introduce el código de la reserva a cerrar");
+					
+					boolean encontrado = false;
+					for(Reserva res : reservas) {
+						
+						if(codigo.equals(res.getCodigo())) {
+							
+							System.out.println("El importe total a pagar es de " + res.calcularImporteFinal() + " euros.");
+							System.out.println("1. Cerrar reserva ahora.");
+							System.out.println("2. Cerrar reserva para otro día.");
+							
+							int cerrarRes = leer.nextInt();
+							
+							if(cerrarRes == 1) {
+								
+								String confirmacion = IO.readln("Deseas confirmar el pago? S/N");
+								
+								if(confirmacion.charAt(0) == 'S') {
+									
+									res.cerrarReserva();
+									System.out.println("Reserva finalizada.");
+									
+									}
+								else {
+									System.out.println("No se pudo procesar el pago.");
+								}
+								
+								}
+							else if(cerrarRes == 2) {
+								
+								String fechaCerrar = IO.readln("Introduzca la fecha para cerrar la reserva (dd/mm/aaaa): ");
+								DateTimeFormatter formatoCerrar = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+								LocalDate fechaCerrarLD = LocalDate.parse(fechaCerrar , formatoCerrar);
+								
+								if(!fechaCerrarLD.isBefore(LocalDate.now())) {
+									
+									res.cerrarReserva(Integer.parseInt(fechaCerrar.split("/")[0]), Integer.parseInt(fechaCerrar.split("/")[1]), Integer.parseInt(fechaCerrar.split("/")[2]));
+									
+									}
+								
+								
+								String confirmacion = IO.readln("Deseas confirmar el pago? S/N");
+								
+								if(confirmacion.charAt(0) == 'S') {
+									
+									res.cerrarReserva();
+									System.out.println("Reserva finalizada.");
+									
+									}
+								else {
+									System.out.println("No se pudo procesar el pago.");
+								}
+								}
+							
+							
+							res.cerrarReserva();
+							
+							encontrado = true;
+							
+							System.out.println("Reserva cerrada correctamente.");
+							break;
+							}
+						
+						}
+					
+					if(!encontrado) {
+						
+						System.out.println("No se ha encontrado ninguna reserva con ese código.");
+						
+						}
 					
 			default:
 				break;

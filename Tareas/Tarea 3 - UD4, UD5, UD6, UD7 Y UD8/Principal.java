@@ -78,20 +78,16 @@ public class Principal {
 		System.out.println();
 		
 		
-//		Reserva rt1 = new ReservaTurismo("Juan", 50, 4, LocalDate.of(2026, 11, 25));
-//		System.out.println(rt1);
-//		
-//		Reserva rf1 = new ReservaFurgoneta("Pablo", 50, 4, LocalDate.of(2026, 12, 5), 8000);
-//		System.out.println(rf1);
-//		
-//		Reserva re1 = new ReservaElectrico("ELEX", "Noa", 50, 4, LocalDate.of(2026, 11, 28), true);
-//		System.out.println(re1);
-//		
-//		Reserva rl1 = new ReservaLujo("Miguel", 50, 4, LocalDate.now(), "Javier");
-//		System.out.println(rl1);
-//		
-//		
-//		System.out.println();
+		Reserva rt1 = new ReservaTurismo("Juan", 50, 4, LocalDate.of(2026, 11, 25));
+		
+		Reserva rf1 = new ReservaFurgoneta("Pablo", 50, 4, LocalDate.of(2026, 12, 5), 8000);
+		
+		Reserva re1 = new ReservaElectrico("ELEX", "Noa", 50, 4, LocalDate.of(2026, 11, 28), true);
+		
+		Reserva rl1 = new ReservaLujo("Miguel", 50, 4, LocalDate.now(), "Javier");
+		
+		
+		System.out.println();
 		
 		
 		Reserva rPrueba = new Reserva("Valentin Torres", 50, 4, LocalDate.of(2026, 12, 2));
@@ -99,9 +95,14 @@ public class Principal {
 		rPrueba.cerrarReserva(4, 12, 2026);;
 
 		
+		reservas.add(rt1);
+		reservas.add(rf1);
+		reservas.add(re1);
+		reservas.add(rl1);
 		reservas.add(prueba);
 		reservas.add(prueba2);
 		reservas.add(rPrueba);
+		
 		
 		
 		String salir = null;
@@ -146,12 +147,51 @@ public class Principal {
 							
 							reservas.add(r);
 							
+							int y = 0;
+							int i = 1;
+							
 							for(Reserva res : reservas) {
-								int i = 1;
+								
 								System.out.println("--- RESERVA N°" + i + " ---");
 								System.out.println(res);
 								i++;
-							}
+								
+								}
+							
+//							for(int i = 1;i < reservas.size();i++) {
+//								
+//								System.out.println("--- RESERVA N°" + i + " ---");
+//								System.out.println(reservas.get(y));
+//								y++;
+//								
+//							}
+							
+							
+							
+						case 2: 
+							
+							cliente = IO.readln("Introduzca el nombre del cliente: ");
+							tarifaDiaria = Float.parseFloat(IO.readln("INtroduzca la tarifa diaria: "));
+							diasAlquiler = Integer.parseInt(IO.readln("Introduzca los días de alquiler: "));	
+							fechaInicio = IO.readln("Introduzca la fecha en la que alquila el vehículo (dd/mm/aaaa): ");
+							double capacidadRealKg = Double.parseDouble(IO.readln("Introduzca la capacidad de la furgoneta: "));
+							
+							formatoEntrada = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+							fechaInicioL = LocalDate.parse(fechaInicio , formatoEntrada);
+
+							r = new ReservaFurgoneta(cliente, tarifaDiaria, diasAlquiler, fechaInicioL, capacidadRealKg);
+							
+							reservas.add(r);
+							
+							 y = 0;
+
+//							for(int i = 1;i < reservas.size();i++) {
+//								
+//								System.out.println("--- RESERVA N°" + i + " ---");
+//								System.out.println(reservas.get(y));
+//								y++;
+//								
+//							}
 						}
 					
 					

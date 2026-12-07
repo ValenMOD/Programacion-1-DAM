@@ -13,6 +13,9 @@ public class ReservaLujo extends Reserva {
 	
 	ReservaLujo(String cliente, float tarifaDiaria, int diasAlquiler, LocalDate fechaInicio, String choferAsignado) {
 		super(cliente, tarifaDiaria, diasAlquiler, fechaInicio);
+		
+		//Igual que con la clase ReservaFurgoneta, ReservaLujo necesita saber quien es el chofer.
+		//Fijaros que pide los mismos requisitos que "Reserva" (clase padre) pero aquí no pide el cable de carga como si lo hace la clase "ReservaElectrico".
 		setChoferAsignado(choferAsignado);
 	}
 

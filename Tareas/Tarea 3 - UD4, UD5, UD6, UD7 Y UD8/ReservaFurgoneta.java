@@ -74,6 +74,8 @@ public class ReservaFurgoneta extends Reserva {
 	
 	@Override
 	public String toString() {
+		
+		//Si la capacidad máxima es inferior a la que el usuario argumenta, se le cobrará un recargo en su tarifa.
 		if(capacidadKgReal > getCapacidadKg()) {
 			
 			return "Furgoneta reservada correctamente. El cliente es: " + super.getCliente() + ". Su código de reserva es: " + super.getCodigo() + ". Rentó la FURGONETA por " + super.getDiasAlquiler() + " días a un precio diario de " + super.getTarifaDiaria() + " euros el día " + super.getFechaInicio().getDayOfMonth() + " de " + super.getFechaInicio().getMonth() + " de " + super.getFechaInicio().getYear()  + " lo tiene que devolver el día " + super.getFechaDevolucionPrevista().getDayOfMonth() + " de " + super.getFechaDevolucionPrevista().getMonth() + " de " + super.getFechaDevolucionPrevista().getYear()  + " pero tiene un margen de cortesía de " + getMargenEntregaCortesia() + " días. Deberá pagar una tarifa de " + String.format("%.2f", calcularImporteFinal()) + "€." + " Quedan " + super.diasParaDevolucion() + " días para que el cliente devuelva la FURGONETA. La furgoneta tiene una capacidad máxima de " + getCapacidadKgReal() + " kilos. Pero el máximo permitido es de " + getCapacidadKg() + " kilos por lo que se le sumó un importe de " + getSuplementoCarga() + "€.";

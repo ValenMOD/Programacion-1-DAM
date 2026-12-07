@@ -13,13 +13,21 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+import torresValentin.Reserva.EstadoReserva;
+
 public class Principal {
 
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
 		
+		
+		//Creamos el ArrayList "reservas". Aquí se guardarán las reservas.
 		ArrayList<Reserva> reservas = new ArrayList<Reserva>();
 		
+		
+		
+		//LEER EN UN FICHERO.
+		//Definimos la ruta del fichero en la carpeta raíz.
 		String ruta = System.getProperty("user.dir") + File.separator + "reservas.txt";
 		System.out.println(ruta);
 		FileReader lector;
@@ -30,7 +38,7 @@ public class Principal {
 			
 			String linea = "";
 			
-			
+			//Leemos el fichero línea por línea hasta que no tenga más contenido.
 			while(linea!=null) {
 				linea = bfLector.readLine();
 				if(linea!=null) {
@@ -49,13 +57,15 @@ public class Principal {
 			e.printStackTrace();
 		}
 		
+		//ESCRIBIR EN UN FICHERO
 		
 		try {
 			
 			FileWriter escritor = new FileWriter(ruta, true);
 			BufferedWriter bfEscritor = new BufferedWriter(escritor);
 			
-			String registro = "xddd";
+			//Cada vez que ejecutemos el programa, se escribirá en el fichero el siguiente mensaje:
+			String registro = "hola. esto es una prueba.";
 			
 			bfEscritor.newLine();
 			bfEscritor.write(registro);
@@ -69,6 +79,9 @@ public class Principal {
 		}
 		
 		
+		
+		
+		//Creamos unas reservas para poder experimentar con el programa.
 		
 		Reserva prueba = new Reserva("Valen", 50, 4, LocalDate.now());
 	
@@ -87,7 +100,7 @@ public class Principal {
 		
 		System.out.println();		
 
-		
+		//Agregamos las reservas al ArrayList.
 		reservas.add(rt1);
 		reservas.add(rf1);
 		reservas.add(re1);
@@ -97,12 +110,18 @@ public class Principal {
 		Scanner leer = new Scanner(System.in);
 		
 		String salir = null;
+		
+		int i = 0;
+		
 		do {
 			
+			//Mostramos por pantalla todas las reservas guardadas.
 			for(Reserva res : reservas) {
 				System.out.println(res);
 			}
 			
+			System.out.println();
+			System.out.println();
 			System.out.println("Elige una opción.");
 			System.out.println("1. Registrar nueva reserva.");
 			System.out.println("2. Finalizar/ Devolver vehículo.");
@@ -110,13 +129,14 @@ public class Principal {
 			System.out.println("4. Mostrar reservas retrasadas");
 			System.out.println("5. Calcular facturación total.");
 			
-			Scanner leer = new Scanner(System.in);
 			
 			int opcion = leer.nextInt();
 			
 			switch(opcion) {
 			
 				case 1: 
+					
+					//Introducir una reserva nueva al ArrayList.
 					
 					System.out.println("Introduzca el tipo de vehículo:");
 					System.out.println("1. Turismo");
@@ -126,7 +146,7 @@ public class Principal {
 					
 					int opcionRes = leer.nextInt();
 					
-					switch(opcionRes) {
+					switch(opcionRes) { //Le damos a elegir al usuario que tipo de vehículo quiere reservar.
 					
 						case 1:
 							
@@ -138,12 +158,15 @@ public class Principal {
 							DateTimeFormatter formatoEntrada = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 							LocalDate fechaInicioL = LocalDate.parse(fechaInicio , formatoEntrada);
 
+							//Creamos una reserva nueva con la información que nos pasa el usuario.
 							Reserva r = new ReservaTurismo(cliente, tarifaDiaria, diasAlquiler, fechaInicioL);
 							
+							//Una vez creada la reserva la reserva, la agregamos al ArrayList.
 							reservas.add(r);
 							
-							int i = 1;
+							i = 1;
 							
+							//Imprimimos las reservas.
 							for(Reserva res : reservas) {
 								
 								System.out.println("--- RESERVA N°" + i + " ---");
@@ -240,10 +263,13 @@ public class Principal {
 							
 							
 						default:
+							
+							System.out.println("Introduce una opción válida.");
+							
 							break;
 						}
 					
-					
+					break;
 					
 				case 2:
 					
@@ -252,6 +278,7 @@ public class Principal {
 					boolean encontrado = false;
 					for(Reserva res : reservas) {
 						
+						//Recorremos el ArrayList y si se cumple la condición calculamos el importe final.
 						if(codigo.equals(res.getCodigo())) {
 							
 							System.out.println("El importe total a pagar es de " + res.calcularImporteFinal() + " euros.");
@@ -260,70 +287,242 @@ public class Principal {
 							
 							int cerrarRes = leer.nextInt();
 							
-							if(cerrarRes == 1) {
-								
-								String confirmacion = IO.readln("Deseas confirmar el pago? S/N");
-								
-								if(confirmacion.charAt(0) == 'S') {
+							switch(cerrarRes) {
+							
+								case 1:
 									
-									res.cerrarReserva();
-									System.out.println("Reserva finalizada.");
+									String confirmacion = IO.readln("Deseas confirmar el pago? S/N");
 									
+									if(confirmacion.charAt(0) == 'S') {
+										
+										res.cerrarReserva();
+										System.out.println("Reserva finalizada.");
+										
+										}
+									else {
+										System.out.println("No se pudo procesar el pago.");
 									}
-								else {
-									System.out.println("No se pudo procesar el pago.");
-								}
-								
-								}
-							else if(cerrarRes == 2) {
-								
-								String fechaCerrar = IO.readln("Introduzca la fecha para cerrar la reserva (dd/mm/aaaa): ");
-								DateTimeFormatter formatoCerrar = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-								LocalDate fechaCerrarLD = LocalDate.parse(fechaCerrar , formatoCerrar);
-								
-								if(!fechaCerrarLD.isBefore(LocalDate.now())) {
+							
+									break;
 									
-									res.cerrarReserva(Integer.parseInt(fechaCerrar.split("/")[0]), Integer.parseInt(fechaCerrar.split("/")[1]), Integer.parseInt(fechaCerrar.split("/")[2]));
-									
-									}
 								
-								
-								String confirmacion = IO.readln("Deseas confirmar el pago? S/N");
-								
-								if(confirmacion.charAt(0) == 'S') {
+								case 2:
 									
-									res.cerrarReserva();
-									System.out.println("Reserva finalizada.");
+									String fechaCerrar = IO.readln("Introduzca la fecha para cerrar la reserva (dd/mm/aaaa): ");
+									DateTimeFormatter formatoCerrar = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+									LocalDate fechaCerrarLD = LocalDate.parse(fechaCerrar , formatoCerrar);
 									
-									}
-								else {
-									System.out.println("No se pudo procesar el pago.");
-								}
+									
+									confirmacion = IO.readln("Deseas confirmar el pago? S/N");
+									
+									if(confirmacion.charAt(0) == 'S') {
+										
+										res.cerrarReserva(Integer.parseInt(fechaCerrar.split("/")[0]), Integer.parseInt(fechaCerrar.split("/")[1]), Integer.parseInt(fechaCerrar.split("/")[2]));
+										
+										}
+									else {
+										System.out.println("No se pudo procesar el pago.");
+										}
+									break;
+									
+									
+								default:
+									
+									System.out.println("Selecciona una opción válida.");
 								}
 							
 							
-							res.cerrarReserva();
+							
 							
 							encontrado = true;
-							
-							System.out.println("Reserva cerrada correctamente.");
 							break;
 							}
 						
 						}
 					
+					
+					//En caso de que se introduzca mal el código, el programa avisará.
 					if(!encontrado) {
 						
 						System.out.println("No se ha encontrado ninguna reserva con ese código.");
 						
 						}
 					
-			default:
+					break;
+					
+				case 3:
+					
+					//Volvemos a preguntarle al usuario que tipo de reservas quiere ver.
+					
+					System.out.println("Introduzca el tipo de vehículo:");
+					System.out.println("1. Turismo");
+					System.out.println("2. Furgoneta");
+					System.out.println("3. Eléctrico");
+					System.out.println("4. Lujo");
+					
+					opcionRes = leer.nextInt();
+					
+					switch(opcionRes) {
+					
+						case 1: 
+							
+							System.out.println("Reservas de turismos:");
+							
+							i = 1;
+							
+							for(Reserva res : reservas) {
+								
+								if(res instanceof ReservaTurismo) {
+									
+									System.out.println(i + ". " + res);
+									i++;
+									
+									}
+								
+								}
+							
+							break;
+							
+							
+						
+						case 2:
+							
+							System.out.println("Reservas de furgoetas:");
+							
+							i = 1;
+							
+							for(Reserva res : reservas) {
+								
+								if(res instanceof ReservaFurgoneta) {
+									
+									System.out.println(i + ". " + res);
+									i++;
+									
+									}
+								
+								}
+							
+							break;
+							
+							
+							
+						case 3:
+							
+							System.out.println("Reservas de eléctricos.");
+							
+							i = 1;
+							
+							for(Reserva res : reservas) {
+								
+								if(res instanceof ReservaElectrico) {
+									
+									System.out.println(i + ". " + res);
+									i++;
+									
+									}
+								
+								}
+							
+							break;
+							
+							
+							
+						case 4:
+							
+							System.out.println("Reservas de lujo:");
+							
+							i = 1;
+							
+							for(Reserva res : reservas) {
+								
+								if(res instanceof ReservaLujo) {
+									
+									System.out.println(i + ". " + res);
+									i++;
+									
+									}
+								
+								}
+							
+							break;
+							
+							
+							
+						default:
+							
+							//En caso de que se introduzca mal la opción se informará.
+							
+							System.out.println("Introduce una opción válida.");
+							break;
+						}
+					
+					break;
+					
+				case 4:
+					
+					System.out.println("Reservas retrasadas:");
+					
+					i = 1;
+					
+					//Recorremos las reservas y las que tengan de estado "RETRASADA" se imprimiran.
+					
+					for(Reserva res : reservas) {
+						
+						if(res.getEstado().equals(EstadoReserva.RETRASADA)) {
+							
+							System.out.println(i + ". " + res);
+							i++;
+							
+							}
+						
+						}
+					break;
+					
+					
+					
+				case 5:
+					
+					System.out.println("Facturación total: ");
+					
+					i = 1;
+					
+					double facturacion = 0;
+					
+					//Igual que antes, las que tengan de estado "FINALIZADA" se imprimiran y ademas se sumará su importe final.
+					
+					for(Reserva res : reservas) {
+						
+						if(res.getEstado().equals(EstadoReserva.FINALIZADA)) {
+							
+							facturacion = facturacion + res.calcularImporteFinal();
+							
+							System.out.println(i + ". " + res);
+							i++;
+							
+							}
+						
+						}
+					
+					System.out.println("La facturación total es de: " + facturacion + " euros.");
+					
+					break;
+					
+					
+					
+				default:
+				
+				//En caso de que el usuario introduzca una opción no valida, el programa le informará.
+					
+				System.out.println("Por favor, selecciona una opción válida.");
+				
 				break;
 			
 				}
+			
+			salir = IO.readln("Escriba \'s\' para salir.");
+			
 			}
-		while(salir!="s");
+		while(salir.charAt(0)!='s');
 
 
 	}

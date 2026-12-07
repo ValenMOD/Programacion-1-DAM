@@ -12,6 +12,9 @@ public class ReservaElectrico extends Reserva {
 	
 	ReservaElectrico(String cliente, float tarifaDiaria, int diasAlquiler, LocalDate fechaInicio, boolean incluyeCableCarga) {
 		super(cliente, tarifaDiaria, diasAlquiler, fechaInicio);
+		
+		//Ademas de inicializar los atributos "basicos" para crear una reserva, una reserva de esta clase necesita saber si el obejto incluye o no cable de carga por lo que
+		// lo añade al constructor en esta clase.
 		isIncluyyeCableCarga(incluyeCableCarga);
 	
 	}

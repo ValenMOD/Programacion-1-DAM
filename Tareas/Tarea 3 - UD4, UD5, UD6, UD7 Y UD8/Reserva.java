@@ -6,8 +6,10 @@ import java.util.Random;
 
 public class Reserva implements Exportable {
 
+	//Creamos el enumerado con los tres estados distintos.
 	enum EstadoReserva {RETRASADA , FINALIZADA , ACTIVA};
 	
+	//Creamos los diferentes atributos de la clase:
 	private String codigo = "RES-";
 	private String cliente;
 	private float tarifaDiaria;
@@ -22,7 +24,7 @@ public class Reserva implements Exportable {
 	private final static float iva = 0.21f;
 	
 	
-	
+	//Creamos el constructor de la clase.
 	Reserva(String cliente , float tarifaDiaria , int diasAlquiler , LocalDate fechaInicio) {
 		setCodigo();
 		setCliente(cliente);
@@ -73,7 +75,9 @@ public class Reserva implements Exportable {
 			this.devuelto = true;
 			this.estado = EstadoReserva.FINALIZADA;
 			setFechaDevolucionReal(LocalDate.of(anyo, mes, dia));
-			
+
+			System.out.println("Reserva cerrada correctamente.");
+
 			}
 		else {
 			
@@ -85,7 +89,7 @@ public class Reserva implements Exportable {
 	}
 
 	
-	
+	//Creamos los setters y los getters.
 	
 	public String getCodigo() {
 		return codigo;
@@ -192,6 +196,8 @@ public class Reserva implements Exportable {
 		return estado;
 	}
 
+	
+	//Programamos los estados:
 	public void setEstado() {
 		
 		if(fechaDevolucionPrevista.isBefore(LocalDate.now()) && !devuelto) {
@@ -235,14 +241,14 @@ public class Reserva implements Exportable {
 	}
 	
 	
-	
+	//Programamos el metodo toString para poder imprimir toda la información del objeto en una línea de código.
 	@Override
 	public String toString() {
 		return "Reserva procesada correctamente. El cliente es: " + getCliente() + ". Su código de reserva es: " + getCodigo() + ". Rentó el vehiculo por " + getDiasAlquiler() + " días a un precio diario de " + getTarifaDiaria() + " euros el día " + getFechaInicio().getDayOfMonth() + " de " + getFechaInicio().getMonth() + " de " + getFechaInicio().getYear() + " lo tiene que devolver el día " + getFechaDevolucionPrevista().getDayOfMonth() + " de " + getFechaDevolucionPrevista().getMonth() + " de " + getFechaDevolucionPrevista().getYear()  + " y pagar una tarifa de " + String.format("%.2f", calcularImporteFinal()) + "€." + " Quedan " + diasParaDevolucion() + " días para que el cliente devuelva el vehiculo.";
 	}
 
 
-
+	//Método de la interfaz "exportable".
 	@Override
 	public String exportar(Reserva reserva) {
 		// TODO Auto-generated method stub

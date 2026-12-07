@@ -7,7 +7,7 @@ public class ReservaTurismo extends Reserva {
 	ReservaTurismo(String cliente, float tarifaDiaria, int diasAlquiler, LocalDate fechaInicio) {
 		super(cliente, tarifaDiaria, diasAlquiler, fechaInicio);
 		
-		
+		//La clase "ReservaTurismo" no difiere mucho con la clase "Reserva" en lo que respecta al constructor y la sobreescritura de sus métodos.
 	}
 
 	@Override
